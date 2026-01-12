@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "KOL Management API",
+    "description": "API endpoints for KOL management system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All KOLs (Default Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/kols",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["kols"]
+        },
+        "description": "Retrieve all KOLs with default pagination (pageIndex=1, pageSize=100)"
+      }
+    },
+    {
+      "name": "Get KOLs - Page 1, Size 10",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/kols?pageIndex=1&pageSize=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["kols"],
+          "query": [
+            {
+              "key": "pageIndex",
+              "value": "1"
+            },
+            {
+              "key": "pageSize",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Retrieve first page of KOLs with 10 items per page"
+      }
+    },
+    {
+      "name": "Get KOLs - Page 2, Size 10",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/kols?pageIndex=2&pageSize=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["kols"],
+          "query": [
+            {
+              "key": "pageIndex",
+              "value": "2"
+            },
+            {
+              "key": "pageSize",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Retrieve second page of KOLs with 10 items per page"
+      }
+    },
+    {
+      "name": "Get KOLs - Page 3, Size 10",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/kols?pageIndex=3&pageSize=10",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["kols"],
+          "query": [
+            {
+              "key": "pageIndex",
+              "value": "3"
+            },
+            {
+              "key": "pageSize",
+              "value": "10"
+            }
+          ]
+        },
+        "description": "Retrieve third page of KOLs with 10 items per page"
+      }
+    },
+    {
+      "name": "Test Invalid PageIndex",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/kols?pageIndex=invalid",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["kols"],
+          "query": [
+            {
+              "key": "pageIndex",
+              "value": "invalid"
+            }
+          ]
+        },
+        "description": "Test error handling with invalid pageIndex parameter (should return 400 Bad Request)"
+      }
+    },
+    {
+      "name": "Test Invalid PageSize",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8081/kols?pageSize=-1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["kols"],
+          "query": [
+            {
+              "key": "pageSize",
+              "value": "-1"
+            }
+          ]
+        },
+        "description": "Test error handling with negative pageSize (should return 400 Bad Request)"
+      }
+    }
+  ]
+}

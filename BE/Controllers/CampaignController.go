@@ -2,6 +2,7 @@ package Controllers
 
 import (
 	"net/http"
+	"strconv"
 	"wan-api-kol-event/Const"
 	"wan-api-kol-event/Logic"
 	"wan-api-kol-event/ViewModels"
@@ -20,14 +21,36 @@ func GetKolsController(context *gin.Context) {
 	// @params: pageIndex
 	// @params: pageSize
 
+	// Parse pageIndex from query parameters, default to 1
+	pageIndexStr := context.DefaultQuery("pageIndex", "1")
+	pageIndex, err := strconv.ParseInt(pageIndexStr, 10, 64)
+	if err != nil || pageIndex < 1 {
+		KolsVM.Result = Const.UnSuccess
+		KolsVM.ErrorMessage = "Invalid pageIndex parameter"
+		KolsVM.Guid = guid
+		context.JSON(http.StatusBadRequest, KolsVM)
+		return
+	}
+
+	// Parse pageSize from query parameters, default to 100
+	pageSizeStr := context.DefaultQuery("pageSize", "100")
+	pageSize, err := strconv.ParseInt(pageSizeStr, 10, 64)
+	if err != nil || pageSize < 1 {
+		KolsVM.Result = Const.UnSuccess
+		KolsVM.ErrorMessage = "Invalid pageSize parameter"
+		KolsVM.Guid = guid
+		context.JSON(http.StatusBadRequest, KolsVM)
+		return
+	}
+
 	// * Perform Logic Here
 	// ! Pass the parameters to the Logic Layer
-	kols, error := Logic.GetKolLogic()
+	kols, totalCount, error := Logic.GetKolLogic(pageIndex, pageSize)
 	if error != nil {
 		KolsVM.Result = Const.UnSuccess
 		KolsVM.ErrorMessage = error.Error()
-		KolsVM.PageIndex = 1 // * change this to the actual page index from the request
-		KolsVM.PageSize = 10 // * change this to the actual page size from the request
+		KolsVM.PageIndex = pageIndex
+		KolsVM.PageSize = pageSize
 		KolsVM.Guid = guid
 		context.JSON(http.StatusInternalServerError, KolsVM)
 		return
@@ -37,10 +60,10 @@ func GetKolsController(context *gin.Context) {
 	// ? If the logic is successful, return the response with HTTP Status OK (200)
 	KolsVM.Result = Const.Success
 	KolsVM.ErrorMessage = ""
-	KolsVM.PageIndex = 1 // * change this to the actual page index from the request
-	KolsVM.PageSize = 10 // * change this to the actual page size from the request
+	KolsVM.PageIndex = pageIndex
+	KolsVM.PageSize = pageSize
 	KolsVM.Guid = guid
-	KolsVM.KOL = kols
-	KolsVM.TotalCount = int64(len(kols))
+	KolsVM.KolInformation = kols
+	KolsVM.TotalCount = totalCount
 	context.JSON(http.StatusOK, KolsVM)
 }
